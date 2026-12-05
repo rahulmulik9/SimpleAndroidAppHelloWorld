@@ -1,6 +1,8 @@
 package com.example.myapplication;
 
 import android.os.Bundle;
+import android.widget.Button;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
@@ -19,6 +21,23 @@ public class MainActivity extends AppCompatActivity {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
+        });
+
+        Button firstButton = findViewById(R.id.button);
+        Button secondButton = findViewById(R.id.button2);
+
+        secondButton.setEnabled(false);
+
+        firstButton.setOnClickListener(view -> {
+            Toast.makeText(this, "Button clicked!", Toast.LENGTH_SHORT).show();
+            secondButton.setEnabled(true);
+            firstButton.setEnabled(false);
+        });
+
+        secondButton.setOnClickListener(view -> {
+            Toast.makeText(this, "Button clicked!", Toast.LENGTH_SHORT).show();
+            firstButton.setEnabled(true);
+            secondButton.setEnabled(false);
         });
     }
 }
